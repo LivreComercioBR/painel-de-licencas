@@ -10,8 +10,11 @@ return [
   'private_key_path' => '/home1/rona7916/private/rmc-flow-licenses/keys/license-private.pem',
   // Chaves privadas adicionais por código de produto. A chave antiga segue em private_key_path.
   'product_private_key_paths' => [
-    // 'comercio-local' => '/home1/rona7916/private/rmc-flow-licenses/keys/comercio-local-private.pem',
+    // 'comercio-local' => '/caminho/privado/para/a-chave-privada-ja-existente-do-comercio-local.pem',
   ],
+  // Remetente do código de recuperação. O servidor precisa estar autorizado a enviar por mail().
+  'recovery_from_email' => 'admin@rmcsites.com.br',
+  'recovery_from_name' => 'RMC Sites',
   // Segredos HMAC por produto para sincronização de assinaturas. Gere um valor aleatório forte
   // e configure o mesmo segredo, fora do repositório, no sistema de origem.
   'subscription_event_secrets' => [

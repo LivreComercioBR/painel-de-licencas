@@ -43,6 +43,23 @@ CREATE TABLE license_recovery_events (
   INDEX license_recovery_events_license_id_index (license_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE license_password_recovery_codes (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  license_id INT UNSIGNED NOT NULL,
+  product_code VARCHAR(64) NOT NULL,
+  request_code VARCHAR(80) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  request_nonce VARCHAR(64) NOT NULL,
+  code_hash VARCHAR(255) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  consumed_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX password_recovery_license_created_index (license_id, created_at),
+  INDEX password_recovery_request_nonce_index (request_nonce)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE subscription_plans (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   product_code VARCHAR(64) NOT NULL,

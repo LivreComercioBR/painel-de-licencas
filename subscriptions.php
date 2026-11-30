@@ -144,10 +144,10 @@ $csrfToken = htmlspecialchars(csrf(), ENT_QUOTES, 'UTF-8');
 
 <section class="card">
 <h2>Assinaturas sincronizadas</h2>
-<p>Exibindo até 200 registros mais recentes. Os dados de cobrança são confirmados pelo produto de origem antes da sincronização.</p>
-<div class="table-wrap"><table><thead><tr><th>Produto</th><th>Cliente</th><th>Plano</th><th>Status</th><th>Vigência</th><th>Tolerância</th><th>Pagamento</th></tr></thead><tbody>
-<?php foreach ($subscriptions as $item): ?><tr><td><?= $e($item['product_name']) ?></td><td><?= $e($item['customer_name']) ?><br><small><?= $e($item['customer_email']) ?></small></td><td><?= $e($item['plan_name'] ?? $item['plan_code']) ?></td><td><?= $e($item['status']) ?></td><td><?= $item['starts_at'] ? $e(date('d/m/Y', strtotime($item['starts_at']))) : '—' ?> a <?= $item['expires_at'] ? $e(date('d/m/Y', strtotime($item['expires_at']))) : '—' ?></td><td><?= $item['grace_until'] ? $e(date('d/m/Y', strtotime($item['grace_until']))) : '—' ?></td><td><?= $e($item['payment_status'] ?? '—') ?></td></tr><?php endforeach; ?>
-<?php if (!$subscriptions): ?><tr><td colspan="7">Nenhuma assinatura sincronizada ainda.</td></tr><?php endif; ?>
+<p>Exibindo até 200 registros mais recentes. Cada ID/referência externa identifica uma assinatura distinta; atualizações da mesma referência substituem o registro existente. Esta tela é um espelho de cobrança: para cancelar ou corrigir uma assinatura, use o sistema de origem/Mercado Pago; ela voltará a ser sincronizada pela origem.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Referência externa</th><th>Produto</th><th>Cliente</th><th>Plano</th><th>Status</th><th>Vigência</th><th>Tolerância</th><th>Pagamento</th></tr></thead><tbody>
+<?php foreach ($subscriptions as $item): ?><tr><td><?= (int) $item['id'] ?></td><td><code><?= $e($item['external_reference']) ?></code></td><td><?= $e($item['product_name']) ?></td><td><?= $e($item['customer_name']) ?><br><small><?= $e($item['customer_email']) ?></small></td><td><?= $e($item['plan_name'] ?? $item['plan_code']) ?></td><td><?= $e($item['status']) ?></td><td><?= $item['starts_at'] ? $e(date('d/m/Y', strtotime($item['starts_at']))) : '-' ?> a <?= $item['expires_at'] ? $e(date('d/m/Y', strtotime($item['expires_at']))) : '-' ?></td><td><?= $item['grace_until'] ? $e(date('d/m/Y', strtotime($item['grace_until']))) : '-' ?></td><td><?= $e($item['payment_status'] ?? '-') ?></td></tr><?php endforeach; ?>
+<?php if (!$subscriptions): ?><tr><td colspan="9">Nenhuma assinatura sincronizada ainda.</td></tr><?php endif; ?>
 </tbody></table></div>
 </section>
 </main>
