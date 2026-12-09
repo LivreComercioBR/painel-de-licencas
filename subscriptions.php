@@ -84,7 +84,7 @@ $csrfToken = htmlspecialchars(csrf(), ENT_QUOTES, 'UTF-8');
 <title>Produtos e assinaturas — RMC Sites</title>
 <link rel="stylesheet" href="assets/app.css">
 <body>
-<header><strong>Central RMC Sites</strong><nav><a href="index.php">Licenças permanentes</a> &nbsp; <a href="?logout=1">Sair</a></nav></header>
+<header><strong>Central RMC Sites</strong><nav><a href="index.php">Licenças permanentes</a> &nbsp; <a href="conecta.php">RMC Conecta</a><a href="?logout=1">Sair</a></nav></header>
 <main>
 <h1>Produtos e assinaturas</h1>
 <p>Cadastre os produtos e planos. As assinaturas recebidas dos sistemas integrados aparecem no histórico abaixo.</p>
